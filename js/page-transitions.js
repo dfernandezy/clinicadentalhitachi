@@ -23,7 +23,46 @@
     });
   }
 
+  function scrollToHash(instant) {
+    var hash = location.hash;
+    if (!hash || hash === '#') return false;
+
+    var el;
+    try {
+      el = document.querySelector(decodeURIComponent(hash));
+    } catch (error) {
+      return false;
+    }
+
+    if (!el) return false;
+
+    var offset = 100;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+
+    try {
+      window.scrollTo({
+        top: Math.max(0, top),
+        left: 0,
+        behavior: instant ? 'instant' : 'smooth'
+      });
+    } catch (error) {
+      window.scrollTo(0, Math.max(0, top));
+    }
+
+    return true;
+  }
+
+  function scheduleHashScroll() {
+    if (!location.hash) return;
+    [0, 80, 200, 450, 900].forEach(function (delay) {
+      window.setTimeout(function () {
+        scrollToHash(true);
+      }, delay);
+    });
+  }
+
   function resetScroll() {
+    if (location.hash) return;
     try {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     } catch (error) {
@@ -59,6 +98,7 @@
   }
 
   function guardScrollPosition() {
+    if (location.hash) return;
     watchUserScroll();
     [450, 900, 1400, 2200].forEach(function (delay) {
       window.setTimeout(function () {
@@ -387,8 +427,12 @@
   }
 
   function onPageReady(mode) {
-    stabilizeScroll();
-    guardScrollPosition();
+    if (location.hash) {
+      scheduleHashScroll();
+    } else {
+      stabilizeScroll();
+      guardScrollPosition();
+    }
     window.dispatchEvent(new CustomEvent('pt:ready', { detail: { mode: mode || 'normal' } }));
   }
 
@@ -528,12 +572,23 @@
   });
 
   window.addEventListener('load', function () {
-    if (!document.documentElement.classList.contains('pt-loading')) {
-      stabilizeScroll();
+    if (document.documentElement.classList.contains('pt-loading')) return;
+    if (location.hash) {
+      scheduleHashScroll();
+      return;
     }
+    stabilizeScroll();
   });
 
-  resetScroll();
+  if (!location.hash) {
+    resetScroll();
+  } else {
+    scheduleHashScroll();
+  }
+
+  window.addEventListener('hashchange', function () {
+    scheduleHashScroll();
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', handlePageEnter);
