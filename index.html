@@ -9,7 +9,7 @@
 
     <meta name="theme-color" content="#ff0000">
     <link rel="apple-touch-icon" href="images/logo.webp">
- 
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18112028998"></script>
     <script>
@@ -120,7 +120,7 @@
     <link rel="preload" href="style-responsive.css" as="style" onload="this.rel='stylesheet'">
     <link rel="preload" href="index-enhancements.css" as="style" onload="this.rel='stylesheet'">
     <link rel="preload" href="footer.css" as="style" onload="this.rel='stylesheet'">
-    <script>!function(){if("scrollRestoration"in history)history.scrollRestoration="manual";if(sessionStorage.getItem("pt-nav")==="1"&&!location.hash){try{window.scrollTo({top:0,left:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}}if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var b=location.pathname.indexOf("/blogpaginas/")!==-1?"../":"";var p=location.pathname;var ix=p==="/"||/\/index\.html?$/i.test(p)||p.endsWith("/");var first=ix&&!sessionStorage.getItem("pt-visited");if(!first)return;document.documentElement.classList.add("pt-loading");document.documentElement.insertAdjacentHTML("beforeend",'<div id="pt-curtain" class="pt-curtain is-active is-loading"><div class="pt-curtain__overlay"></div><div class="pt-curtain__brand"><div class="pt-curtain__logo-anchor"><div class="pt-curtain__ring" aria-hidden="true"></div><img class="pt-curtain__logo pt-curtain__logo--dark" src="'+b+'images/logo.webp" alt="" width="88" height="88"><img class="pt-curtain__logo pt-curtain__logo--white" src="'+b+'images/hitachilogowhite.png" alt="" width="100" height="100"></div><p class="pt-curtain__title">Cl\u00ednica Dental<br><strong>Hitachi</strong></p><div class="pt-curtain__progress"><span class="pt-curtain__progress-bar is-indeterminate"></span></div></div></div>')}();</script>
+    <script>!function () { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; if (sessionStorage.getItem("pt-nav") === "1" && !location.hash) { try { window.scrollTo({ top: 0, left: 0, behavior: "instant" }) } catch (e) { window.scrollTo(0, 0) } } if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; var b = location.pathname.indexOf("/blogpaginas/") !== -1 ? "../" : ""; var p = location.pathname; var ix = p === "/" || /\/index\.html?$/i.test(p) || p.endsWith("/"); var first = ix && !sessionStorage.getItem("pt-visited"); if (!first) return; document.documentElement.classList.add("pt-loading"); document.documentElement.insertAdjacentHTML("beforeend", '<div id="pt-curtain" class="pt-curtain is-active is-loading"><div class="pt-curtain__overlay"></div><div class="pt-curtain__brand"><div class="pt-curtain__logo-anchor"><div class="pt-curtain__ring" aria-hidden="true"></div><img class="pt-curtain__logo pt-curtain__logo--dark" src="' + b + 'images/logo.webp" alt="" width="88" height="88"><img class="pt-curtain__logo pt-curtain__logo--white" src="' + b + 'images/hitachilogowhite.png" alt="" width="100" height="100"></div><p class="pt-curtain__title">Cl\u00ednica Dental<br><strong>Hitachi</strong></p><div class="pt-curtain__progress"><span class="pt-curtain__progress-bar is-indeterminate"></span></div></div></div>') }();</script>
     <link rel="stylesheet" href="page-transitions.css">
     <noscript>
         <link rel="stylesheet" href="style.css">
@@ -212,9 +212,11 @@
         .banner::after {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0;
+            top: 0;
+            left: 0;
+            right: 0;
             height: 160px;
-            
+
             z-index: 0;
             pointer-events: none;
         }
@@ -237,7 +239,556 @@
 </head>
 
 
+<!-- ============================================================
+  Asistente Clínica Dental Dra. Hitachi
+  Pegar este bloque entero justo ANTES de </body> en index.html
+  (y en el resto de páginas si lo quieres en todas).
+  Sin dependencias, sin API, sin coste. Funciona en el navegador.
+  Colores: cambia las variables --hx-* de la primera regla CSS.
+============================================================ -->
+<style>
+    #hx-root {
+        --hx-bg: #ffffff;
+        --hx-panel: #1a232a;
+        --hx-line: #2d3a43;
+        --hx-text: #ec1c00;
+        --hx-muted: #9fb0ba;
+        --hx-accent: #8fd3c0;
+        --hx-accent-ink: #0d1a17;
+        --hx-warn: #ec1c00;
+        --hx-font: #c40606;
+        position: fixed;
+        right: 20px;
+        bottom: 40px;
+        z-index: 9999;
+        font-family: var(--hx-font);
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--hx-text);
+    }
 
+
+
+    #hx-root * {
+        box-sizing: border-box
+    }
+
+    #hx-root button,
+    #hx-root input {
+        font: inherit;
+        color: inherit
+    }
+
+    #hx-root .hx-launch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        background: var(--hx-bg);
+        border: 1px solid var(--hx-line);
+        border-radius: 999px;
+        padding: 12px 20px 12px 16px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
+    }
+
+    #hx-root .hx-launch:hover {
+        border-color: var(--hx-accent)
+    }
+
+    #hx-root .hx-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--hx-warn);
+        flex: none;
+        display: inline-block;
+    }
+
+    #hx-root.hx-is-open .hx-dot {
+        background: var(--hx-accent)
+    }
+
+    #hx-root .hx-panel {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: min(380px, calc(100vw - 24px));
+        height: min(560px, calc(100vh - 24px));
+        height: min(560px, calc(100dvh - 24px));
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: var(--hx-bg);
+        border: 1px solid var(--hx-line);
+        border-radius: 16px;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, .5);
+        animation: hx-in .18s ease-out;
+    }
+
+    #hx-root .hx-panel[hidden] {
+        display: none
+    }
+
+    @keyframes hx-in {
+        from {
+            opacity: 0;
+            transform: translateY(8px)
+        }
+
+        to {
+            opacity: 1;
+            transform: none
+        }
+    }
+
+    #hx-root .hx-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--hx-line);
+        background: var(--hx-panel);
+    }
+
+    #hx-root .hx-title {
+        display: block;
+        font-weight: 600
+    }
+
+    #hx-root .hx-status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 2px;
+        color: var(--hx-muted);
+        font-size: 13px
+    }
+
+    #hx-root .hx-close {
+        background: none;
+        border: 0;
+        cursor: pointer;
+        font-size: 26px;
+        line-height: 1;
+        padding: 0 4px;
+        color: var(--hx-muted);
+    }
+
+    #hx-root .hx-close:hover {
+        color: var(--hx-text)
+    }
+
+    #hx-root .hx-log {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px
+    }
+
+    #hx-root .hx-msg {
+        max-width: 88%;
+        padding: 10px 14px;
+        border-radius: 14px;
+        overflow-wrap: anywhere
+    }
+
+    #hx-root .hx-bot {
+        align-self: flex-start;
+        background: var(--hx-panel);
+        border: 1px solid var(--hx-line);
+        border-bottom-left-radius: 4px
+    }
+
+    #hx-root .hx-user {
+        align-self: flex-end;
+        background: var(--hx-accent);
+        color: var(--hx-accent-ink);
+        border-bottom-right-radius: 4px
+    }
+
+    #hx-root .hx-bot a {
+        color: var(--hx-accent);
+        text-decoration: underline;
+        text-underline-offset: 2px
+    }
+
+    #hx-root .hx-bot ul {
+        margin: 6px 0 0;
+        padding-left: 18px
+    }
+
+    #hx-root .hx-bot p {
+        margin: 0
+    }
+
+    #hx-root .hx-bot p+p {
+        margin-top: 8px
+    }
+
+    #hx-root .hx-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 0 16px 12px
+    }
+
+    #hx-root .hx-chip {
+        cursor: pointer;
+        background: transparent;
+        border: 1px solid var(--hx-line);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 13px;
+        color: var(--hx-text);
+    }
+
+    #hx-root .hx-chip:hover {
+        border-color: var(--hx-accent);
+        color: var(--hx-accent)
+    }
+
+    #hx-root .hx-form {
+        display: flex;
+        gap: 8px;
+        padding: 12px 16px;
+        border-top: 1px solid var(--hx-line);
+        background: var(--hx-panel)
+    }
+
+    #hx-root .hx-input {
+        flex: 1;
+        min-width: 0;
+        background: var(--hx-bg);
+        border: 1px solid var(--hx-line);
+        border-radius: 10px;
+        padding: 10px 12px;
+    }
+
+    #hx-root .hx-send {
+        cursor: pointer;
+        background: var(--hx-accent);
+        color: var(--hx-accent-ink);
+        border: 0;
+        border-radius: 10px;
+        padding: 0 16px;
+        font-weight: 600;
+    }
+
+    #hx-root .hx-note {
+        margin: 0;
+        padding: 0 16px 12px;
+        background: var(--hx-panel);
+        font-size: 12px;
+        color: var(--hx-muted)
+    }
+
+    #hx-root button:focus-visible,
+    #hx-root input:focus-visible,
+    #hx-root a:focus-visible {
+        outline: 2px solid var(--hx-accent);
+        outline-offset: 2px;
+    }
+
+    #hx-root.hx-is-panel .hx-launch {
+        display: none
+    }
+
+    @media (max-width:480px) {
+        #hx-root {
+            right: 12px;
+            bottom: 12px
+        }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+        #hx-root .hx-panel {
+            animation: none
+        }
+    }
+
+    :root {
+        --float-right: 20px;
+        /* distancia al borde derecho, igual para los dos */
+        --float-bottom: 20px;
+        /* distancia del chatbot al borde de abajo */
+        --launcher-h: 48px;
+        /* altura aproximada del botón "Pregúntanos" */
+        --float-gap: 12px;
+        /* espacio entre los dos botones */
+    }
+
+    #hx-root {
+        right: var(--float-right) !important;
+        bottom: var(--float-bottom) !important;
+        margin: 0 !important;
+    }
+
+    #whatsappBtn.whatsapp-float {
+        right: var(--float-right) !important;
+        bottom: calc(var(--float-bottom) + var(--launcher-h) + var(--float-gap)) !important;
+        margin: 0 !important;
+    }
+
+    @media (max-width: 768px) {
+        :root {
+            --float-right: 12px;
+            --float-bottom: 12px;
+        }
+    }
+</style>
+
+<script>
+    (function () {
+        "use strict";
+
+        /* ---------- Datos (todo sale del index.html de la clínica) ---------- */
+        var BASE = "https://clinicadentalhitachi.com/";
+        var DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+        var WINDOWS = [[570, 810], [960, 1200]]; // 9:30-13:30 y 16:00-20:00, lunes a viernes
+        var TEL1 = "<a href='tel:+34622819008'>622 819 008</a>";
+        var TEL2 = "<a href='tel:+34931479829'>931 479 829</a>";
+        var ADDRESS = "Calle Rosa de Alejandría Nº24, L'Hospitalet de Llobregat";
+        var MAPS = "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent("Calle Rosa de Alejandría 24, L'Hospitalet de Llobregat");
+        var REVIEWS = "https://maps.app.goo.gl/vjiaqXV7W7BeNNVz8";
+
+        function link(path, text) { return "<a href='" + BASE + path + "'>" + text + "</a>"; }
+        function p(t) { return "<p>" + t + "</p>"; }
+
+        /* ---------- Horario en hora de Madrid ---------- */
+        function hm(m) { var h = Math.floor(m / 60), mm = m % 60; return h + ":" + (mm < 10 ? "0" : "") + mm; }
+
+        function madridNow() {
+            var parts = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+            }).formatToParts(new Date());
+            var o = {};
+            parts.forEach(function (x) { o[x.type] = x.value; });
+            var map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+            return { day: map[o.weekday], min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+        }
+
+        function openInfo(now) {
+            now = now || madridNow();
+            var i, d, day, w;
+            if (now.day >= 1 && now.day <= 5) {
+                for (i = 0; i < WINDOWS.length; i++) {
+                    w = WINDOWS[i];
+                    if (now.min >= w[0] && now.min < w[1]) {
+                        return { open: true, text: "Abierto ahora, atienden hasta las " + hm(w[1]) + "." };
+                    }
+                }
+            }
+            for (d = 0; d <= 7; d++) {
+                day = (now.day + d) % 7;
+                if (day < 1 || day > 5) continue;
+                for (i = 0; i < WINDOWS.length; i++) {
+                    w = WINDOWS[i];
+                    if (d > 0 || w[0] > now.min) {
+                        var when = d === 0 ? "hoy" : d === 1 ? "mañana" : "el " + DAYS[day];
+                        return { open: false, text: "Ahora está cerrado. Abre " + when + " a las " + hm(w[0]) + "." };
+                    }
+                }
+            }
+            return { open: false, text: "Ahora está cerrado." };
+        }
+
+        /* ---------- Respuestas ---------- */
+        var CTA = p("Para pedir cita: " + TEL1 + " o " + TEL2 + ", o el formulario de " + link("contacto.html", "Contacto") + ".");
+
+        function reply(key, now) {
+            switch (key) {
+                case "urgencia":
+                    var st = openInfo(now);
+                    return p("Para una urgencia dental, llama cuanto antes: " + TEL1 + " o " + TEL2 + ". " + st.text) +
+                        p("Si tienes dificultad para respirar o tragar, una hinchazón fuerte en la cara o el cuello, o un sangrado que no para, llama al <a href='tel:112'>112</a>.");
+                case "horario":
+                    return p("Horario habitual: lunes a viernes, de 9:30 a 13:30 y de 16:00 a 20:00. Sábados y domingos cerrado.") +
+                        p(openInfo(now).text + " En festivos puede cambiar, confirma por teléfono.");
+                case "cita":
+                    return p("Puedes pedir cita llamando al " + TEL1 + " o al " + TEL2 + ", o escribiendo desde " + link("contacto.html", "Contacto") + ".");
+                case "ubicacion":
+                    return p(ADDRESS + ".") + p("<a href='" + MAPS + "'>Ver en el mapa</a>");
+                case "precio":
+                    return p("No tengo precios publicados, porque dependen de cada caso. Llama o escribe y te orientan. También hay financiación para pagar poco a poco.") + CTA;
+                case "financiacion":
+                    return p("Sí, trabajan con financiación flexible (Pepper Money) para pagar los tratamientos poco a poco. Las condiciones te las explican en la clínica o por teléfono.") + CTA;
+                case "limpieza":
+                    return p("Hacen limpieza dental profesional para mantener la salud bucal.") + CTA;
+                case "blanqueamiento":
+                    return p("El blanqueamiento es un tratamiento de estética dental para mejorar el aspecto de la sonrisa. Para saber si es adecuado en tu caso, necesitas una valoración.") + CTA;
+                case "radiografia":
+                    return p("Tienen radiografía digital para un diagnóstico preciso, y ortopantomografía (radiografía panorámica).") + CTA;
+                case "ortodoncia":
+                    return p("Ofrecen corrección dental con distintas opciones: brackets e Invisalign. La ortodoncista es la Dra. Marta Luque R.") + CTA;
+                case "implantes":
+                    return p("Los implantes son una de las ramas de la clínica. La Dra. Vivian Hitachi Antelo es especialista en cirugía. Para valorar tu caso hace falta una cita.") + CTA;
+                case "estetica":
+                    return p("La estética dental y las prótesis forman parte de los tratamientos de la clínica. Pide cita y te valoran tu caso.") + CTA;
+                case "periodoncia":
+                    return p("La Dra. Meyleen Morales Cabrera trabaja periodoncia, cirugía y estética.") + CTA;
+                case "servicios":
+                    return p("Estos son los servicios:") +
+                        "<ul><li>Limpieza dental</li><li>Blanqueamiento</li><li>Radiografía digital y ortopantomografía</li><li>Ortodoncia: brackets e Invisalign</li><li>Atención de urgencias</li><li>Implantes, estética dental, prótesis, periodoncia y cirugía</li></ul>" +
+                        p(link("servicios.html", "Ver todos los servicios"));
+                case "equipo":
+                    return p("El equipo de la clínica:") +
+                        "<ul><li>Dra. Vivian Hitachi Antelo, cirugía</li><li>Dra. Meyleen Morales Cabrera, periodoncia, cirugía y estética</li><li>Dra. Marta Luque R., ortodoncia</li><li>Kathy Alonso A., higienista auxiliar</li><li>Ana Terrazas Q., auxiliar</li><li>Herman Menacho L., administración y recepción</li></ul>" +
+                        p(link("nosotros.html", "Conocer al equipo"));
+                case "opiniones":
+                    return p("La clínica tiene 4,9 de 5 con 35 reseñas en Google.") + p("<a href='" + REVIEWS + "'>Ver las reseñas</a>");
+                case "instalaciones":
+                    return p("Tienen recepción, sala de tratamiento y consultorio con equipos digitales.") + p(link("instalaciones.html", "Ver las instalaciones"));
+                case "gracias":
+                    return p("¡De nada! Si necesitas algo más, aquí estoy.");
+                case "saludo":
+                    return p("¡Hola! Puedo ayudarte con horarios, ubicación, tratamientos y cómo pedir cita.");
+                default:
+                    return p("Eso no lo tengo a mano. El equipo te lo resuelve mejor: " + TEL1 + " o " + TEL2 + ", o desde " + link("contacto.html", "Contacto") + ".");
+            }
+        }
+
+        /* ---------- Detección de intención (sin acentos, minúsculas) ---------- */
+        var INTENTS = [
+            ["urgencia", /urgen|emergen|dolor|duele|duelen|rota\b|roto\b|hinch|sangr|golpe|accident|inflam|infecc|absceso|flemon/],
+            ["financiacion", /financ|plazos|cuotas|pepper|fraccion/],
+            ["precio", /precio|cuesta|cuanto|presupuest|tarifa|coste|costo|cobr|gratis/],
+            ["horario", /horari|a que hora|abiert|abren|abrir|cierr|cerrad|sabado|domingo|festiv|hasta que hora/],
+            ["cita", /\bcita|reserv|agend|pedir hora|turno|llamar|telefon|whatsapp|contact|correo|email|mail|numero/],
+            ["ubicacion", /donde|direccion|ubicaci|como llego|llegar|mapa|calle|localiz|situad/],
+            ["limpieza", /limpie|higiene|sarro/],
+            ["blanqueamiento", /blanque|dientes blancos/],
+            ["radiografia", /radiograf|ortopanto|panoramic|rayos/],
+            ["ortodoncia", /ortodon|bracket|invisalign|aparato|torcid/],
+            ["implantes", /implant/],
+            ["estetica", /protesis|carilla|estetic|funda|corona/],
+            ["periodoncia", /periodon|\bencias?\b/],
+            ["servicios", /servicio|tratamiento|que hacen|que ofrecen|especialidad/],
+            ["equipo", /doctor|dentista|equipo|especialista|vivian|meyleen|marta|kathy|herman|quien/],
+            ["opiniones", /opinion|resena|valoraci|google|estrellas|recomiend/],
+            ["instalaciones", /instalaci|consultorio|recepcion|\blocal\b|fotos/],
+            ["gracias", /gracia|\b(ok|vale|perfecto|genial)\b/],
+            ["saludo", /^(hola|buenas|buenos|hey|ey|saludos)/]
+        ];
+
+        function norm(s) {
+            return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+        }
+
+        function intent(text) {
+            var t = norm(text), i;
+            for (i = 0; i < INTENTS.length; i++) { if (INTENTS[i][1].test(t)) return INTENTS[i][0]; }
+            return "fallback";
+        }
+
+        function answer(text, now) { return reply(intent(text), now); }
+
+        /* Para pruebas fuera del navegador */
+        if (typeof document === "undefined") {
+            if (typeof module !== "undefined") { module.exports = { answer: answer, intent: intent, openInfo: openInfo }; }
+            return;
+        }
+
+        /* ---------- Interfaz ---------- */
+        var WELCOME = p("Hola, soy el asistente automático de la clínica. Te puedo dar horarios, ubicación, información de tratamientos y cómo pedir cita.") +
+            p("No doy consejos médicos.");
+        var CHIPS = [
+            ["Horario", "horario"], ["Pedir cita", "pedir cita"], ["Servicios", "servicios"],
+            ["Urgencias", "urgencia dental"], ["Dónde estamos", "donde estais"], ["Financiación", "financiacion"]
+        ];
+
+        var root = document.createElement("div");
+        root.id = "hx-root";
+        root.innerHTML =
+            "<button class='hx-launch' type='button' aria-expanded='false' aria-controls='hx-panel'>" +
+            "<span class='hx-dot' aria-hidden='true'></span><span>Pregúntanos</span></button>" +
+            "<section class='hx-panel' id='hx-panel' role='dialog' aria-label='Asistente de Clínica Dental Dra. Hitachi' hidden>" +
+            "<header class='hx-head'><div><span class='hx-title'>Clínica Dental Dra. Hitachi</span>" +
+            "<span class='hx-status'><span class='hx-dot' aria-hidden='true'></span><span class='hx-status-text'></span></span></div>" +
+            "<button class='hx-close' type='button' aria-label='Cerrar el asistente'>&times;</button></header>" +
+            "<div class='hx-log' role='log' aria-live='polite'></div>" +
+            "<div class='hx-chips'></div>" +
+            "<form class='hx-form' autocomplete='off'>" +
+            "<input class='hx-input' type='text' maxlength='200' placeholder='Escribe tu pregunta' aria-label='Escribe tu pregunta'>" +
+            "<button class='hx-send' type='submit'>Enviar</button></form>" +
+            "<p class='hx-note'>Asistente automático. No guarda tus mensajes.</p>" +
+            "</section>";
+        if (document.body) {
+            document.body.appendChild(root);
+        } else {
+            document.addEventListener("DOMContentLoaded", function () { document.body.appendChild(root); });
+        }
+
+        var launch = root.querySelector(".hx-launch");
+        var panel = root.querySelector(".hx-panel");
+        var closeBtn = root.querySelector(".hx-close");
+        var log = root.querySelector(".hx-log");
+        var chips = root.querySelector(".hx-chips");
+        var form = root.querySelector(".hx-form");
+        var input = root.querySelector(".hx-input");
+        var statusText = root.querySelector(".hx-status-text");
+        var started = false;
+
+        function refreshStatus() {
+            var s = openInfo();
+            root.classList.toggle("hx-is-open", s.open);
+            statusText.textContent = s.open ? "Abierto ahora" : "Cerrado ahora";
+        }
+
+        function addMsg(html, who) {
+            var el = document.createElement("div");
+            el.className = "hx-msg " + (who === "user" ? "hx-user" : "hx-bot");
+            if (who === "user") { el.textContent = html; } else { el.innerHTML = html; }
+            log.appendChild(el);
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function send(text) {
+            text = String(text || "").trim();
+            if (!text) return;
+            addMsg(text, "user");
+            var html = answer(text);
+            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduce) { addMsg(html, "bot"); } else { setTimeout(function () { addMsg(html, "bot"); }, 350); }
+        }
+
+        CHIPS.forEach(function (c) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "hx-chip"; b.textContent = c[0];
+            b.addEventListener("click", function () { send(c[1]); });
+            chips.appendChild(b);
+        });
+
+        function openPanel() {
+            refreshStatus();
+            panel.hidden = false;
+            root.classList.add("hx-is-panel");
+            launch.setAttribute("aria-expanded", "true");
+            if (!started) { addMsg(WELCOME, "bot"); started = true; }
+            input.focus();
+        }
+        function closePanel() {
+            panel.hidden = true;
+            root.classList.remove("hx-is-panel");
+            launch.setAttribute("aria-expanded", "false");
+            launch.focus();
+        }
+
+        launch.addEventListener("click", openPanel);
+        closeBtn.addEventListener("click", closePanel);
+        panel.addEventListener("keydown", function (e) { if (e.key === "Escape") closePanel(); });
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            send(input.value);
+            input.value = "";
+        });
+
+        refreshStatus();
+    })();
+</script>
 
 <body id="home">
 
@@ -1830,6 +2381,7 @@
         <i class="fa-brands fa-whatsapp"></i>
     </a>
 
+
     <!-- SCROLL TO TOP BUTTON -->
     <button id="scrollToTop" class="scroll-to-top" aria-label="Volver arriba">
         <i class="fas fa-arrow-up"></i>
@@ -2052,9 +2604,9 @@
 
     </script>
 
-<script src="js/page-transitions.js"></script>
-<script src="js/page-enter-animations.js"></script>
-<script src="js/cookies-consent.js"></script>
+    <script src="js/page-transitions.js"></script>
+    <script src="js/page-enter-animations.js"></script>
+    <script src="js/cookies-consent.js"></script>
 </body>
 
 </html>
