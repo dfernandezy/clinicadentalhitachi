@@ -237,317 +237,39 @@
         }
     </style>
 </head>
-
-
 <!-- ============================================================
-  Asistente Clínica Dental Dra. Hitachi
-  Pegar este bloque entero justo ANTES de </body> en index.html
-  (y en el resto de páginas si lo quieres en todas).
-  Sin dependencias, sin API, sin coste. Funciona en el navegador.
-  Colores: cambia las variables --hx-* de la primera regla CSS.
+  Asistente Clínica Dental Dra. Hitachi  (versión 3, un solo bloque)
+  Pegar entero justo ANTES de </body>.
+  BORRA antes cualquier versión anterior (estilos y código).
+
+  Para cambiar el aspecto: busca  var THEME  y pon
+  "clinica", "crema" o "pizarra".
 ============================================================ -->
-<style>
-    #hx-root {
-        --hx-bg: #ffffff;
-        --hx-panel: #1a232a;
-        --hx-line: #2d3a43;
-        --hx-text: #ec1c00;
-        --hx-muted: #9fb0ba;
-        --hx-accent: #8fd3c0;
-        --hx-accent-ink: #0d1a17;
-        --hx-warn: #ec1c00;
-        --hx-font: #c40606;
-        position: fixed;
-        right: 20px;
-        bottom: 40px;
-        z-index: 9999;
-        font-family: var(--hx-font);
-        font-size: 15px;
-        line-height: 1.5;
-        color: var(--hx-text);
-    }
-
-
-
-    #hx-root * {
-        box-sizing: border-box
-    }
-
-    #hx-root button,
-    #hx-root input {
-        font: inherit;
-        color: inherit
-    }
-
-    #hx-root .hx-launch {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        cursor: pointer;
-        background: var(--hx-bg);
-        border: 1px solid var(--hx-line);
-        border-radius: 999px;
-        padding: 12px 20px 12px 16px;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, .35);
-    }
-
-    #hx-root .hx-launch:hover {
-        border-color: var(--hx-accent)
-    }
-
-    #hx-root .hx-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--hx-warn);
-        flex: none;
-        display: inline-block;
-    }
-
-    #hx-root.hx-is-open .hx-dot {
-        background: var(--hx-accent)
-    }
-
-    #hx-root .hx-panel {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        width: min(380px, calc(100vw - 24px));
-        height: min(560px, calc(100vh - 24px));
-        height: min(560px, calc(100dvh - 24px));
-        display: flex;
-        flex-direction: column;
-        overflow: hidden;
-        background: var(--hx-bg);
-        border: 1px solid var(--hx-line);
-        border-radius: 16px;
-        box-shadow: 0 16px 48px rgba(0, 0, 0, .5);
-        animation: hx-in .18s ease-out;
-    }
-
-    #hx-root .hx-panel[hidden] {
-        display: none
-    }
-
-    @keyframes hx-in {
-        from {
-            opacity: 0;
-            transform: translateY(8px)
-        }
-
-        to {
-            opacity: 1;
-            transform: none
-        }
-    }
-
-    #hx-root .hx-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 14px 16px;
-        border-bottom: 1px solid var(--hx-line);
-        background: var(--hx-panel);
-    }
-
-    #hx-root .hx-title {
-        display: block;
-        font-weight: 600
-    }
-
-    #hx-root .hx-status {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 2px;
-        color: var(--hx-muted);
-        font-size: 13px
-    }
-
-    #hx-root .hx-close {
-        background: none;
-        border: 0;
-        cursor: pointer;
-        font-size: 26px;
-        line-height: 1;
-        padding: 0 4px;
-        color: var(--hx-muted);
-    }
-
-    #hx-root .hx-close:hover {
-        color: var(--hx-text)
-    }
-
-    #hx-root .hx-log {
-        flex: 1;
-        overflow-y: auto;
-        padding: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px
-    }
-
-    #hx-root .hx-msg {
-        max-width: 88%;
-        padding: 10px 14px;
-        border-radius: 14px;
-        overflow-wrap: anywhere
-    }
-
-    #hx-root .hx-bot {
-        align-self: flex-start;
-        background: var(--hx-panel);
-        border: 1px solid var(--hx-line);
-        border-bottom-left-radius: 4px
-    }
-
-    #hx-root .hx-user {
-        align-self: flex-end;
-        background: var(--hx-accent);
-        color: var(--hx-accent-ink);
-        border-bottom-right-radius: 4px
-    }
-
-    #hx-root .hx-bot a {
-        color: var(--hx-accent);
-        text-decoration: underline;
-        text-underline-offset: 2px
-    }
-
-    #hx-root .hx-bot ul {
-        margin: 6px 0 0;
-        padding-left: 18px
-    }
-
-    #hx-root .hx-bot p {
-        margin: 0
-    }
-
-    #hx-root .hx-bot p+p {
-        margin-top: 8px
-    }
-
-    #hx-root .hx-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        padding: 0 16px 12px
-    }
-
-    #hx-root .hx-chip {
-        cursor: pointer;
-        background: transparent;
-        border: 1px solid var(--hx-line);
-        border-radius: 999px;
-        padding: 6px 12px;
-        font-size: 13px;
-        color: var(--hx-text);
-    }
-
-    #hx-root .hx-chip:hover {
-        border-color: var(--hx-accent);
-        color: var(--hx-accent)
-    }
-
-    #hx-root .hx-form {
-        display: flex;
-        gap: 8px;
-        padding: 12px 16px;
-        border-top: 1px solid var(--hx-line);
-        background: var(--hx-panel)
-    }
-
-    #hx-root .hx-input {
-        flex: 1;
-        min-width: 0;
-        background: var(--hx-bg);
-        border: 1px solid var(--hx-line);
-        border-radius: 10px;
-        padding: 10px 12px;
-    }
-
-    #hx-root .hx-send {
-        cursor: pointer;
-        background: var(--hx-accent);
-        color: var(--hx-accent-ink);
-        border: 0;
-        border-radius: 10px;
-        padding: 0 16px;
-        font-weight: 600;
-    }
-
-    #hx-root .hx-note {
-        margin: 0;
-        padding: 0 16px 12px;
-        background: var(--hx-panel);
-        font-size: 12px;
-        color: var(--hx-muted)
-    }
-
-    #hx-root button:focus-visible,
-    #hx-root input:focus-visible,
-    #hx-root a:focus-visible {
-        outline: 2px solid var(--hx-accent);
-        outline-offset: 2px;
-    }
-
-    #hx-root.hx-is-panel .hx-launch {
-        display: none
-    }
-
-    @media (max-width:480px) {
-        #hx-root {
-            right: 12px;
-            bottom: 12px
-        }
-    }
-
-    @media (prefers-reduced-motion:reduce) {
-        #hx-root .hx-panel {
-            animation: none
-        }
-    }
-
-    :root {
-        --float-right: 20px;
-        /* distancia al borde derecho, igual para los dos */
-        --float-bottom: 20px;
-        /* distancia del chatbot al borde de abajo */
-        --launcher-h: 48px;
-        /* altura aproximada del botón "Pregúntanos" */
-        --float-gap: 12px;
-        /* espacio entre los dos botones */
-    }
-
-    #hx-root {
-        right: var(--float-right) !important;
-        bottom: var(--float-bottom) !important;
-        margin: 0 !important;
-    }
-
-    #whatsappBtn.whatsapp-float {
-        right: var(--float-right) !important;
-        bottom: calc(var(--float-bottom) + var(--launcher-h) + var(--float-gap)) !important;
-        margin: 0 !important;
-    }
-
-    @media (max-width: 768px) {
-        :root {
-            --float-right: 12px;
-            --float-bottom: 12px;
-        }
-    }
-</style>
-
 <script>
     (function () {
         "use strict";
+
+        /* Estilos del asistente (van dentro del código: no hay que pegar nada más) */
+        var CSS = "#hx-root, #hx-root[data-theme=\"clinica\"]{\n--hx-bg:#ffffff;\n--hx-bar:#d02a18;\n--hx-bar-text:#ffffff;\n--hx-foot:#f4f1ee;\n--hx-bubble:#f4f1ee;\n--hx-line:#e3ddd8;\n--hx-text:#1f2428;\n--hx-muted:#5d676e;\n--hx-accent:#d02a18;\n--hx-on-accent:#ffffff;\n--hx-link:#b3281a;\n}\n#hx-root[data-theme=\"crema\"]{\n--hx-bg:#fbf6ee; --hx-bar:#efe3d0; --hx-bar-text:#2b2420; --hx-foot:#f1e8d9;\n--hx-bubble:#f1e8d9; --hx-line:#e0d2bb; --hx-text:#2b2420; --hx-muted:#6b5d52;\n--hx-accent:#b3281a; --hx-on-accent:#ffffff; --hx-link:#a3200f;\n}\n#hx-root[data-theme=\"pizarra\"]{\n--hx-bg:#2a3850; --hx-bar:#1f2b40; --hx-bar-text:#f1f4f8; --hx-foot:#1f2b40;\n--hx-bubble:#36476a; --hx-line:#46587a; --hx-text:#f1f4f8; --hx-muted:#b4c0d4;\n--hx-accent:#ff8a73; --hx-on-accent:#2a1410; --hx-link:#ffb4a5;\n}\n#hx-root{\n--hx-ok:#2fa866; --hx-closed:#f2b84b; --hx-font:inherit;\nposition:fixed; right:20px; bottom:20px; z-index:9999;\nfont-family:var(--hx-font); font-size:15px; line-height:1.5; font-weight:400;\n}\n#hx-root{background:transparent!important}\n#hx-root *{box-sizing:border-box}\n#hx-root button, #hx-root input{font:inherit}\n#hx-root .hx-launch{\ndisplay:flex; align-items:center; gap:10px; cursor:pointer;\nbackground:var(--hx-accent)!important; color:var(--hx-on-accent)!important; --hx-eye:var(--hx-accent);\nborder:0; border-radius:999px; padding:10px 18px 10px 12px;\nbox-shadow:0 6px 20px rgba(0,0,0,.25);\n}\n#hx-root .hx-launch span{color:var(--hx-on-accent)!important; background:transparent!important; font-weight:600}\n#hx-root .hx-launch:hover{filter:brightness(1.08)}\n#hx-root .hx-robot{width:28px; height:28px; flex:none; display:block}\n#hx-root .hx-eyes{transform-box:fill-box; transform-origin:center; animation:hx-blink 6s infinite}\n@keyframes hx-blink{0%,93%,100%{transform:scaleY(1)} 96%{transform:scaleY(.1)}}\n#hx-root .hx-panel{\nposition:absolute; right:0; bottom:0;\nwidth:min(380px, calc(100vw - 24px));\nheight:min(560px, calc(100vh - 24px)); height:min(560px, calc(100dvh - 24px));\ndisplay:flex; flex-direction:column; overflow:hidden;\nbackground:var(--hx-bg)!important; border:1px solid var(--hx-line); border-radius:16px;\nbox-shadow:0 16px 48px rgba(0,0,0,.35); margin:0; padding:0;\nanimation:hx-in .18s ease-out;\n}\n#hx-root .hx-panel[hidden]{display:none}\n@keyframes hx-in{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}\n#hx-root .hx-head{\ndisplay:flex; align-items:center; gap:12px; margin:0;\npadding:12px 16px; background:var(--hx-bar)!important; color:var(--hx-bar-text)!important;\n}\n#hx-root .hx-avatar{\nwidth:38px; height:38px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center;\nbackground:rgba(255,255,255,.16); color:var(--hx-bar-text)!important; --hx-eye:var(--hx-bar);\n}\n#hx-root .hx-avatar .hx-robot{width:26px; height:26px}\n#hx-root .hx-who{flex:1; min-width:0; background:transparent!important}\n#hx-root .hx-title{display:block; font-weight:600; font-size:15px; color:var(--hx-bar-text)!important; background:transparent!important}\n#hx-root .hx-status{display:flex; align-items:center; gap:8px; margin-top:2px; font-size:13px; background:transparent!important; opacity:.9}\n#hx-root .hx-status, #hx-root .hx-status-text{color:var(--hx-bar-text)!important}\n#hx-root .hx-status-text{background:transparent!important}\n#hx-root .hx-dot{\nwidth:10px; height:10px; border-radius:50%; flex:none; display:inline-block;\nbackground:var(--hx-closed); box-shadow:0 0 0 2px rgba(255,255,255,.55);\n}\n#hx-root.hx-is-open .hx-dot{background:var(--hx-ok)}\n#hx-root .hx-close{\nbackground:none!important; border:0; cursor:pointer; font-size:26px; line-height:1; padding:0 4px;\ncolor:var(--hx-bar-text)!important; opacity:.85;\n}\n#hx-root .hx-close:hover{opacity:1}\n#hx-root .hx-log{\nflex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px;\nbackground:var(--hx-bg)!important; margin:0;\n}\n#hx-root .hx-msg{max-width:88%; padding:10px 14px; border-radius:14px; overflow-wrap:anywhere; margin:0}\n#hx-root .hx-msg p{margin:0; padding:0; font-size:15px; line-height:1.5; font-weight:400; text-align:left}\n#hx-root .hx-msg p + p{margin-top:8px}\n#hx-root .hx-msg ul{margin:6px 0 0; padding-left:18px}\n#hx-root .hx-msg li{font-size:15px; line-height:1.5; margin:0}\n#hx-root .hx-bot{\nalign-self:flex-start; background:var(--hx-bubble)!important; border:1px solid var(--hx-line); border-bottom-left-radius:4px;\n}\n#hx-root .hx-bot, #hx-root .hx-bot p, #hx-root .hx-bot li{color:var(--hx-text)!important}\n#hx-root .hx-bot a{color:var(--hx-link)!important; text-decoration:underline; text-underline-offset:2px}\n#hx-root .hx-user{\nalign-self:flex-end; background:var(--hx-accent)!important; border-bottom-right-radius:4px;\n}\n#hx-root .hx-user, #hx-root .hx-user p{color:var(--hx-on-accent)!important}\n#hx-root .hx-chips{display:flex; flex-wrap:wrap; gap:8px; padding:0 16px 12px; background:var(--hx-bg)!important; margin:0}\n#hx-root .hx-chip{\ncursor:pointer; background:transparent!important; border:1px solid var(--hx-line); border-radius:999px;\npadding:6px 12px; font-size:13px; color:var(--hx-text)!important;\n}\n#hx-root .hx-chip:hover{border-color:var(--hx-accent); color:var(--hx-link)!important}\n#hx-root .hx-form{display:flex; gap:8px; padding:12px 16px; margin:0; background:var(--hx-foot)!important; border-top:1px solid var(--hx-line)}\n#hx-root .hx-input{\nflex:1; min-width:0; background:var(--hx-bg)!important; color:var(--hx-text)!important;\nborder:1px solid var(--hx-line); border-radius:10px; padding:10px 12px; height:auto;\n}\n#hx-root .hx-input::placeholder{color:var(--hx-muted); opacity:1}\n#hx-root .hx-send{\ncursor:pointer; background:var(--hx-accent)!important; color:var(--hx-on-accent)!important;\nborder:0; border-radius:10px; padding:0 16px; font-weight:600;\n}\n#hx-root .hx-note{margin:0; padding:0 16px 12px; background:var(--hx-foot)!important; font-size:12px; line-height:1.4; color:var(--hx-muted)!important}\n#hx-root button:focus-visible, #hx-root input:focus-visible, #hx-root a:focus-visible{\noutline:2px solid var(--hx-accent); outline-offset:2px;\n}\n#hx-root.hx-is-panel .hx-launch{display:none}\n@media (max-width:480px){ #hx-root{right:12px; bottom:12px} }\n@media (prefers-reduced-motion:reduce){\n#hx-root .hx-panel{animation:none}\n#hx-root .hx-eyes{animation:none}\n}\n#hx-root .hx-bot a.hx-btn{display:inline-block;background:var(--hx-accent)!important;color:var(--hx-on-accent)!important;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px}\n#hx-root .hx-bot a.hx-btn:hover{filter:brightness(1.08)}";
+
+
+        /* ============ SELECCIONADOR DE ASPECTO ============
+           "clinica" = blanco con el rojo de la marca
+           "crema"   = crema cálido
+           "pizarra" = azul pizarra (oscuro, sin negro)           */
+        var THEME = "clinica";
+
+        /* ============ BOTÓN DE WHATSAPP ============
+           El asistente coloca este botón justo encima del suyo, alineado a la derecha.
+           Pon null si no quieres que lo toque.                                     */
+        var WHATSAPP = "#whatsappBtn";
+        var WA_GAP = 12; // espacio en píxeles entre los dos botones
 
         /* ---------- Datos (todo sale del index.html de la clínica) ---------- */
         var BASE = "https://clinicadentalhitachi.com/";
         var DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
         var WINDOWS = [[570, 810], [960, 1200]]; // 9:30-13:30 y 16:00-20:00, lunes a viernes
+        var WA_NUMBER = "34622819008"; // el mismo número del botón de WhatsApp de la web
         var TEL1 = "<a href='tel:+34622819008'>622 819 008</a>";
         var TEL2 = "<a href='tel:+34931479829'>931 479 829</a>";
         var ADDRESS = "Calle Rosa de Alejandría Nº24, L'Hospitalet de Llobregat";
@@ -692,6 +414,29 @@
             return;
         }
 
+        /* ---------- Inyectar estilos (una sola vez) ---------- */
+        var old = document.getElementById("hx-style");
+        if (old) { old.parentNode.removeChild(old); }
+        var styleEl = document.createElement("style");
+        styleEl.id = "hx-style";
+        styleEl.textContent = CSS;
+        (document.head || document.documentElement).appendChild(styleEl);
+
+        /* ---------- Cabecita de robot (SVG propio, sin imágenes externas) ---------- */
+        var ROBOT =
+            "<svg class='hx-robot' viewBox='0 0 32 32' aria-hidden='true' focusable='false'>" +
+            "<line x1='16' y1='7' x2='16' y2='4' stroke='currentColor' stroke-width='1.8' stroke-linecap='round'/>" +
+            "<circle cx='16' cy='3' r='1.7' fill='currentColor'/>" +
+            "<rect x='1.5' y='14' width='3' height='7' rx='1.5' fill='currentColor'/>" +
+            "<rect x='27.5' y='14' width='3' height='7' rx='1.5' fill='currentColor'/>" +
+            "<rect x='4.5' y='7' width='23' height='19' rx='7' fill='currentColor'/>" +
+            "<g class='hx-eyes'>" +
+            "<ellipse cx='11.5' cy='15.5' rx='2.4' ry='3.2' fill='var(--hx-eye)'/>" +
+            "<ellipse cx='20.5' cy='15.5' rx='2.4' ry='3.2' fill='var(--hx-eye)'/>" +
+            "</g>" +
+            "<path d='M13 21.6q3 2 6 0' fill='none' stroke='var(--hx-eye)' stroke-width='1.6' stroke-linecap='round'/>" +
+            "</svg>";
+
         /* ---------- Interfaz ---------- */
         var WELCOME = p("Hola, soy el asistente automático de la clínica. Te puedo dar horarios, ubicación, información de tratamientos y cómo pedir cita.") +
             p("No doy consejos médicos.");
@@ -702,11 +447,14 @@
 
         var root = document.createElement("div");
         root.id = "hx-root";
+        root.setAttribute("data-theme", THEME);
         root.innerHTML =
             "<button class='hx-launch' type='button' aria-expanded='false' aria-controls='hx-panel'>" +
-            "<span class='hx-dot' aria-hidden='true'></span><span>Pregúntanos</span></button>" +
+            ROBOT + "<span>Pregúntanos</span></button>" +
             "<section class='hx-panel' id='hx-panel' role='dialog' aria-label='Asistente de Clínica Dental Dra. Hitachi' hidden>" +
-            "<header class='hx-head'><div><span class='hx-title'>Clínica Dental Dra. Hitachi</span>" +
+            "<header class='hx-head'>" +
+            "<span class='hx-avatar'>" + ROBOT + "</span>" +
+            "<div class='hx-who'><span class='hx-title'>Clínica Dental Dra. Hitachi</span>" +
             "<span class='hx-status'><span class='hx-dot' aria-hidden='true'></span><span class='hx-status-text'></span></span></div>" +
             "<button class='hx-close' type='button' aria-label='Cerrar el asistente'>&times;</button></header>" +
             "<div class='hx-log' role='log' aria-live='polite'></div>" +
@@ -716,6 +464,7 @@
             "<button class='hx-send' type='submit'>Enviar</button></form>" +
             "<p class='hx-note'>Asistente automático. No guarda tus mensajes.</p>" +
             "</section>";
+
         if (document.body) {
             document.body.appendChild(root);
         } else {
@@ -732,6 +481,17 @@
         var statusText = root.querySelector(".hx-status-text");
         var started = false;
 
+        function stackWhatsapp() {
+            if (!WHATSAPP) return;
+            var wa = document.querySelector(WHATSAPP);
+            var r = launch.getBoundingClientRect();
+            if (!wa || !r.width) return;
+            var de = document.documentElement;
+            wa.style.setProperty("margin", "0", "important");
+            wa.style.setProperty("bottom", (de.clientHeight - r.top + WA_GAP) + "px", "important");
+            wa.style.setProperty("right", (de.clientWidth - r.right) + "px", "important");
+        }
+
         function refreshStatus() {
             var s = openInfo();
             root.classList.toggle("hx-is-open", s.open);
@@ -741,26 +501,87 @@
         function addMsg(html, who) {
             var el = document.createElement("div");
             el.className = "hx-msg " + (who === "user" ? "hx-user" : "hx-bot");
-            if (who === "user") { el.textContent = html; } else { el.innerHTML = html; }
+            if (who === "user") { var q = document.createElement("p"); q.textContent = html; el.appendChild(q); }
+            else { el.innerHTML = html; }
             log.appendChild(el);
             log.scrollTop = log.scrollHeight;
+        }
+
+        function esc(x) {
+            return String(x).replace(/[&<>"']/g, function (ch) {
+                return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+            });
+        }
+
+        function botSay(html) {
+            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduce) { addMsg(html, "bot"); } else { setTimeout(function () { addMsg(html, "bot"); }, 350); }
+        }
+
+        /* ---------- Solicitud de cita: tres preguntas y WhatsApp con el mensaje escrito ---------- */
+        var flow = null;
+        var TREATMENTS = ["Revisión", "Limpieza", "Ortodoncia", "Implantes", "Blanqueamiento", "Otro"];
+        var TIMES = ["Por la mañana", "Por la tarde", "Me da igual"];
+        var CANCEL = [["Cancelar", "cancelar"]];
+
+        function pairs(list) { return list.map(function (x) { return [x, x]; }); }
+
+        function startFlow() {
+            flow = { step: "name", data: {} };
+            renderChips(CANCEL);
+            botSay(p("Te preparo la solicitud de cita. Son tres preguntas y al final se abre WhatsApp con el mensaje ya escrito, solo tendrás que enviarlo.") +
+                p("¿Cómo te llamas?"));
+        }
+
+        function endFlow() { flow = null; renderChips(CHIPS); }
+
+        function flowStep(text) {
+            if (/^(cancelar|salir|no quiero)\b/.test(norm(text))) {
+                endFlow();
+                botSay(p("Sin problema. Si prefieres llamar: " + TEL1 + " o " + TEL2 + "."));
+                return;
+            }
+            var t = text.slice(0, 100), d = flow.data;
+            if (flow.step === "name") {
+                d.name = t; flow.step = "what";
+                renderChips(pairs(TREATMENTS).concat(CANCEL));
+                botSay(p("Encantado, " + esc(t) + ". ¿Para qué es la cita?"));
+            } else if (flow.step === "what") {
+                d.what = t; flow.step = "when";
+                renderChips(pairs(TIMES).concat(CANCEL));
+                botSay(p("¿Qué horario te viene mejor? La clínica atiende de lunes a viernes, de 9:30 a 13:30 y de 16:00 a 20:00."));
+            } else {
+                d.when = t;
+                var msg = "Hola, soy " + d.name + ". Me gustaría pedir cita para: " + d.what +
+                    ". Horario preferido: " + d.when + ". (Solicitud desde la web)";
+                var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+                endFlow();
+                botSay(p("Listo, esto es lo que se enviará:") +
+                    "<ul><li>Nombre: " + esc(d.name) + "</li><li>Motivo: " + esc(d.what) + "</li><li>Horario: " + esc(d.when) + "</li></ul>" +
+                    p("<a class='hx-btn' href='" + url + "' target='_blank' rel='noopener'>Enviar por WhatsApp</a>") +
+                    p("Si prefieres llamar: " + TEL1 + " o " + TEL2 + "."));
+            }
         }
 
         function send(text) {
             text = String(text || "").trim();
             if (!text) return;
             addMsg(text, "user");
-            var html = answer(text);
-            var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            if (reduce) { addMsg(html, "bot"); } else { setTimeout(function () { addMsg(html, "bot"); }, 350); }
+            if (flow) { flowStep(text); return; }
+            if (intent(text) === "cita" && /\bcita|reserv|agend|pedir hora|turno/.test(norm(text))) { startFlow(); return; }
+            botSay(answer(text));
         }
 
-        CHIPS.forEach(function (c) {
-            var b = document.createElement("button");
-            b.type = "button"; b.className = "hx-chip"; b.textContent = c[0];
-            b.addEventListener("click", function () { send(c[1]); });
-            chips.appendChild(b);
-        });
+        function renderChips(list) {
+            chips.innerHTML = "";
+            list.forEach(function (c) {
+                var b = document.createElement("button");
+                b.type = "button"; b.className = "hx-chip"; b.textContent = c[0];
+                b.addEventListener("click", function () { send(c[1]); });
+                chips.appendChild(b);
+            });
+        }
+        renderChips(CHIPS);
 
         function openPanel() {
             refreshStatus();
@@ -774,6 +595,7 @@
             panel.hidden = true;
             root.classList.remove("hx-is-panel");
             launch.setAttribute("aria-expanded", "false");
+            stackWhatsapp();
             launch.focus();
         }
 
@@ -787,6 +609,11 @@
         });
 
         refreshStatus();
+        stackWhatsapp();
+        window.addEventListener("resize", stackWhatsapp);
+        window.addEventListener("load", stackWhatsapp);
+        setTimeout(stackWhatsapp, 400);
+        if (window.ResizeObserver) { new ResizeObserver(stackWhatsapp).observe(launch); }
     })();
 </script>
 
